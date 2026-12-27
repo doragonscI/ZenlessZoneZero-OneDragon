@@ -43,10 +43,10 @@
 
 | 项目 | 方式 | 状态 |
 | --- | --- | --- |
-| 预设写入与读取 | `apply_story_preset.py 1` 后以 `CommissionAssistantConfig(1, 'one_dragon')` 读回 | 待本轮执行（见交付说明） |
-| 插件/应用注册 | 无头 `ZContext.init_async` 后 `run_context.is_app_registered('commission_assistant')` | 待本轮执行 |
-| 实机对话/跳过 | 序章剧情段用委托助手「跳过剧情」推进 | 待序章迷宫后验证（当前账号仍在序章 3D 迷宫段） |
-| 实机自动战斗 | 进入剧情战斗后按 `6` | 待验证 |
+| 预设写入与读取 | `apply_story_preset.py 1` 后以 `CommissionAssistantConfig(1, 'one_dragon')` 读回 | 已通过：读回 `story_mode=跳过剧情`、`dialog_option=最后一个`、`auto_battle=全配队通用`、热键 `5/6` |
+| 插件/应用注册 | 无头 `ZContext.init_async` 后 `run_context.is_app_registered(...)` | 已通过：`one_dragon`、`commission_assistant`、`daily_noodle` 均为 True |
+| 实机对话/跳过 | 序章剧情段用委托助手「跳过剧情」推进 | 待验证（当前仍在序章 3D 迷宫段，尚未出现可测试的对话/剧情界面） |
+| 实机自动战斗 | 进入剧情战斗后按 `6` | 待验证（未进入剧情战斗） |
 
 ## 5. 逐章推进路线（阶段 3 后续）
 
