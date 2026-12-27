@@ -55,11 +55,14 @@
 - 「键鼠按键」页均为默认：交互 `F`、移动（上/下/左/右）`W/S/A/D`，与 `config/01/game.yml` 未覆盖键位一致；窗口列表未发现与游戏冲突的键鼠映射/宏工具。
 - 「画面」页显示模式为 `1920x1080`，画质档位「高」、帧率 60；该页显示为「全屏」，实际窗口由一条龙以 `-screen-fullscreen 0 -popupwindow` 启动为无边框窗口。
 
-序章内输入尝试记录（辅助脚本需管理员权限）：
+序章内输入尝试记录（辅助脚本需管理员权限，提权 `ctl.py` 发送扫描码按键与鼠标事件）：
 
-- 可用的按键：`W/S/A/D` 移动、`Esc` 打开/关闭游戏菜单（菜单可进入「设置 → 键鼠按键」）。
+- 可用的按键：`W/S/A/D` 移动、`Space` 跳跃（迷宫内右下角提示）、`Esc` 打开/关闭游戏菜单（菜单可进入「设置 → 键鼠按键」）。
 - 不可用：`J` 绳网弹出「功能锁定 / 当前暂时无法使用绳网」。
-- 录像店后台 HDD 终端前的交互尝试（`F` 短按、长按、纯扫描码发送、点击右下角 `F` 图标、点击终端与显示器）均未触发界面变化，角色仍停在「行动中」目标「接到委托，去空洞深潜系统看看吧」；需要人工完成该段序章交互或进一步确认触发位置。
+- HDD 终端 `F` 交互结论：并非按键无效，而是**需要贴近终端**。走到终端旁再按 `F` 成功触发登录剧情 →「兔与绳」→ 休闲模式。
+- 后续剧情推进：安比/比利出战过场 → 3D 探索（邦布视角，绳网终端）→ 走到邦布工作台旁按 `F`「立即连接!」→ 进入 3D 迷宫（蓝天/蓝墙/黄色箱子/带箭头的方块/绿色邦布头信标）。
+- 迷宫内观察：绿色邦布头信标靠近时会弹跳（存档/检查点性质，`F` 不消耗它）；跳跃可翻过黄色箱子；镜头可用鼠标相对移动旋转；右下角显示鼠标左键图标与 `Space`。当前停在迷宫内，尚未找到出口。
+- 提权辅助脚本：`C:\Users\admin\AppData\Local\Temp\od_ctl\ctl.py` 与 `run.sh`（临时文件，不入库），以 `Start-Process -Verb RunAs` 启动，截图由 Qoder Computer Use 的 `get_window_state` 获取。
 
 ## 5. 序章完成后的回归步骤
 
@@ -82,3 +85,10 @@ Copy-Item -Force personal\plugins\daily_noodle\* plugins\.dev\daily_noodle\
 - 行为：复用上游 `EatNoodle` 的传送、进店、点单、返回大世界流程；`noodle_name` 为空时拒绝执行，避免误点。
 - 已验证：无头加载发现插件（1 个独立应用、0 失败）、配置对象与应用对象可实例化、节点网络可正常构建（应用入口 `吃拉面`，`DEFAULT_GROUP=False` 暂为独立应用）。
 - 未验证：真实游戏内的点单流程（依赖序章完成）、配置项 GUI 设置页（当前直接改 YAML）。
+
+## 7. 剧情托管预设与个人定时任务
+
+- 剧情托管预设：`personal/presets/commission_assistant_story.yml` 经 `apply_story_preset.py 1` 写入 `config/01/one_dragon/screenshot_helper.yml`（委托助手配置类使用 `screenshot_helper` 作为 app_id），并用 `CommissionAssistantConfig(1, 'one_dragon')` 读回核对：`story_mode=跳过剧情`、`dialog_option=最后一个`、`auto_battle=全配队通用`、热键 `5/6`。
+- 无头注册核对：`ZContext.init()` 后 `run_context.is_app_registered` 对 `one_dragon`、`commission_assistant`、`daily_noodle` 均为 True。
+- 个人定时任务：见 `personal/docs/scheduled-tasks.md`；本机已生成 `personal/scheduler/schedule.yml`（来自示例，未入库），计划任务注册脚本仅 `-DryRun` 验证，待序章完成后实际启用。
+- 设计说明：`personal/docs/story-automation-design.md`。

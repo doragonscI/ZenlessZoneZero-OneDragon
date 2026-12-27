@@ -1,0 +1,19 @@
+# 个人定时任务清单示例。复制为同目录 schedule.yml 后按需修改（schedule.yml 与 .state/ 不入库）。
+# 由 Windows 计划任务按点触发：run_scheduled.py --job <name>
+# 手动补跑：.venv\Scripts\python.exe personal\scheduler\run_scheduled.py --job 每日清理
+jobs:
+  # 每天凌晨跑完整一条龙（自动启动游戏、完成默认组全部应用后关闭游戏）
+  - name: 每日清理
+    time: "04:30"
+    weekdays: [1, 2, 3, 4, 5, 6, 7]   # ISO 星期：1=周一 … 7=周日
+    apps: [one_dragon]               # one_dragon 表示一条龙全流程
+    instance_idx: 1
+    close_game: true
+
+  # 单独跑个人日常插件（daily_noodle 实机验证并改为默认组后可并入上面的每日清理）
+  - name: 每日吃拉面
+    time: "08:00"
+    weekdays: [1, 2, 3, 4, 5, 6, 7]
+    apps: [daily_noodle]
+    instance_idx: 1
+    enabled: false

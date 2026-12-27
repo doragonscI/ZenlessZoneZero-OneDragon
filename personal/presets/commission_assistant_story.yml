@@ -1,0 +1,14 @@
+# 委托助手「剧情托管」预设：写入 config/<实例>/one_dragon/screenshot_helper.yml
+# （委托助手配置类 CommissionAssistantConfig 使用 screenshot_helper 作为 app_id，路径因此是 screenshot_helper.yml）
+# story_mode：自动点击 / 等待剧情自动播放 / 跳过剧情
+story_mode: 跳过剧情
+# dialog_option：第一个 / 最后一个
+dialog_option: 最后一个
+pause_in_background: true
+dialog_click_interval: 0.5
+# 游戏内按 dodge_switch 切换闪避模式，按 auto_battle_switch 切换自动战斗模式
+dodge_config: 闪避
+dodge_switch: "5"
+auto_battle: 全配队通用
+auto_battle_switch: "6"
+sleep_after_empty_screen: 0.5

@@ -12,7 +12,10 @@
 
 - `personal/plugins/<app_id>/`：个人插件源码（`const.py` + `factory.py` + `app.py` 等）。
   上游 `.gitignore` 忽略 `plugins/*`，所以源码放这里入库；运行时同步到 `plugins/.dev/<app_id>/` 启用（开发版插件目录，不会被插件商店覆盖）。
-- `personal/docs/setup-notes.md`：本机环境、账号配置位置、验证结论与待办。
+- `personal/presets/`：应用配置预设（`commission_assistant_story.yml` 剧情托管；`apply_story_preset.py` 写入账号配置）。
+- `personal/scheduler/`：个人定时任务（任务清单示例、执行器、单应用无头运行器、Windows 计划任务注册脚本）。
+- `personal/tests/`：个人工具单元测试（`python -m unittest discover -s personal/tests`）。
+- `personal/docs/`：`setup-notes.md`（本机环境与联调记录）、`story-automation-design.md`（主线支线自动完成设计）、`scheduled-tasks.md`（定时任务设计与用法）。
 - `personal/README.md`：本说明与迭代计划。
 - `personal/start_gui.ps1`：本地启动 GUI 脚本（需管理员权限）。
 - 运行配置在 `config/`（已被 `.gitignore` 忽略，不入库）：账号实例配置在 `config/01/`，自动战斗配队在 `config/auto_battle/`，其余应用配置也在 `config/` 下。
@@ -46,10 +49,13 @@ uv run src/zzz_od/gui/app.py
 - [x] 阶段 0：本地环境、依赖、模型、GUI 启动验证。
 - [ ] 阶段 1：游戏内设置对齐（1080p、键位、鼠标灵敏度），首次跑通「一条龙」并把该账号配置固化。
   - 已完成：游戏路径写入 `config/01/game_account.yml`；启动参数与无边框窗口配置写入 `config/01/game.yml`；「进入一条龙 → 进入游戏」能自动登录进入游戏内；配置目录 `config/01/`、`config/auto_battle/` 已生成并确认被 git 忽略。
-  - 阻塞：账号处于序章，尚未进入 `大世界-普通`，一条龙停在 `等待加载中或大世界`；「鼠标灵敏度校验」「预备编队校验」需序章完成后执行。游戏内键位页已核对为默认（交互 F、移动 WASD），但序章 HDD 终端的 F 交互未能由脚本触发，需人工完成该段序章。
+  - 阻塞：账号处于序章，尚未进入 `大世界-普通`，一条龙停在 `等待加载中或大世界`；「鼠标灵敏度校验」「预备编队校验」需序章完成后执行。游戏内键位页已核对为默认（交互 F、移动 WASD）。序章进展：贴近 HDD 终端后 `F` 可触发交互 → 进入「兔与绳」3D 探索（玛瑟尔迷宫，邦布视角），当前停在迷宫内。
 - [ ] 阶段 2：新增第一个日常插件（从 `personal/plugins/` 开发，同步到 `plugins/.dev/` 验证）。
   - 已搭好 `daily_noodle`（每日吃拉面）：复用上游 `EatNoodle`，`noodle_name` 由配置提供；无头加载与节点构建已验证，待序章完成后实机验证再改为默认进入一条龙。
-- [ ] 阶段 3：主线自动化（先基于委托助手自动推进对话，再逐章补任务流程节点）。
+- [ ] 阶段 3：主线/支线自动完成（设计见 `personal/docs/story-automation-design.md`）。
+  - 已落地：剧情托管预设（委托助手 `story_mode=跳过剧情`、自动战斗 `全配队通用`，`personal/presets/`），无头注册验证通过（`commission_assistant`/`daily_noodle`/`one_dragon` 已注册）；实机验证待序章迷宫后。
+  - 已落地：个人定时任务（`personal/scheduler/`，15 条单测通过，`--dry-run` 冒烟通过），详见 `personal/docs/scheduled-tasks.md`。
+  - 待办：逐章记录卡点并补画面建档/专用操作，实现可重复的章节推进。
 - [ ] 阶段 4：跟随上游更新与游戏版本回归。
 
 开发流程与规范参见上游文档：`AGENTS.md`、`docs/develop/guides/application_plugin_guide.md`、`skills/zzz-od-dev-*`。
