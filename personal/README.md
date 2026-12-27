@@ -12,7 +12,9 @@
 
 - `personal/plugins/<app_id>/`：个人插件源码（`const.py` + `factory.py` + `app.py` 等）。
   上游 `.gitignore` 忽略 `plugins/*`，所以源码放这里入库；运行时同步到 `plugins/.dev/<app_id>/` 启用（开发版插件目录，不会被插件商店覆盖）。
+- `personal/docs/setup-notes.md`：本机环境、账号配置位置、验证结论与待办。
 - `personal/README.md`：本说明与迭代计划。
+- `personal/start_gui.ps1`：本地启动 GUI 脚本（需管理员权限）。
 - 运行配置在 `config/`（已被 `.gitignore` 忽略，不入库）：账号实例配置在 `config/01/`，自动战斗配队在 `config/auto_battle/`，其余应用配置也在 `config/` 下。
 
 ## 本地环境（已初始化）
@@ -37,28 +39,42 @@ $env:PYTHONPATH = "src"
 uv run src/zzz_od/gui/app.py
 ```
 
+游戏和一条龙都需要管理员权限运行，否则自动化输入会被系统拦截。
+
 ## 当前进度与迭代计划
 
 - [x] 阶段 0：本地环境、依赖、模型、GUI 启动验证。
 - [ ] 阶段 1：游戏内设置对齐（1080p、键位、鼠标灵敏度），首次跑通「一条龙」并把该账号配置固化。
+  - 已完成：游戏路径写入 `config/01/game_account.yml`；启动参数与无边框窗口配置写入 `config/01/game.yml`；「进入一条龙 → 进入游戏」能自动登录进入游戏内；配置目录 `config/01/`、`config/auto_battle/` 已生成并确认被 git 忽略。
+  - 阻塞：账号处于序章，尚未进入 `大世界-普通`，一条龙停在 `等待加载中或大世界`；「鼠标灵敏度校验」「预备编队校验」需序章完成后执行。
 - [ ] 阶段 2：新增第一个日常插件（从 `personal/plugins/` 开发，同步到 `plugins/.dev/` 验证）。
+  - 已搭好 `daily_noodle`（每日吃拉面）：复用上游 `EatNoodle`，`noodle_name` 由配置提供；无头加载与节点构建已验证，待序章完成后实机验证再改为默认进入一条龙。
 - [ ] 阶段 3：主线自动化（先基于委托助手自动推进对话，再逐章补任务流程节点）。
 - [ ] 阶段 4：跟随上游更新与游戏版本回归。
 
 开发流程与规范参见上游文档：`AGENTS.md`、`docs/develop/guides/application_plugin_guide.md`、`skills/zzz-od-dev-*`。
 
-## GitHub 推送（待完成）
+## GitHub 仓库
 
-本地已初始化 `main`（= 上游 `main` 最新快照）与 `personal` 分支，`upstream` 指向上游仓。
-网络需走本机代理 `http://127.0.0.1:7890`，且需要 GitHub 认证后才能建仓/推送：
-
-1. 在浏览器（走代理）打开上游仓库，点击 Fork 到 `doragonscI`（生成 `https://github.com/doragonscI/ZenlessZoneZero-OneDragon`）。
-2. 本地添加远端并推送：
+- 个人 Fork（Public）：`https://github.com/doragonscI/ZenlessZoneZero-OneDragon`
+- 项目看板：`https://github.com/users/doragonscI/projects/1`（绝区零一条龙 个人定制）
+- 本地远端：
+  - `origin` → 个人 Fork
+  - `upstream` → `https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon.git`
+- 已推送分支：`main`（跟随上游）、`personal`（个人改动）。
+- 推送命令（本机代理）：
 
 ```powershell
-git remote add origin https://github.com/doragonscI/ZenlessZoneZero-OneDragon.git
-git -c http.proxy=http://127.0.0.1:7890 push -u origin main
-git -c http.proxy=http://127.0.0.1:7890 push -u origin personal
+git -c http.proxy=http://127.0.0.1:7890 push origin personal
 ```
 
-首次推送会弹出 Git Credential Manager 登录或要求输入 Personal Access Token。
+同步上游：
+
+```powershell
+git fetch upstream
+git checkout personal
+git rebase upstream/main
+git -c http.proxy=http://127.0.0.1:7890 push origin personal
+```
+
+网络直连 GitHub 不可用，推送和抓取统一走本机 FlClash 代理 `http://127.0.0.1:7890`。

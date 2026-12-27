@@ -1,0 +1,8 @@
+{
+  "id": "daily_noodle",
+  "name": "每日吃拉面",
+  "version": "0.1.0",
+  "summary": "复用拉面店点单流程的个人日常任务：按配置的拉面名称前往六分街瀑汤谷点单。",
+  "author": {"name": "doragonscI"},
+  "homepage": "https://github.com/doragonscI/ZenlessZoneZero-OneDragon"
+}
